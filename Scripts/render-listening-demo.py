@@ -127,6 +127,18 @@ def render_scene(name):
     run('ffmpeg','-v','error','-y',*inputs,'-filter_complex',filters,'-map','[v]','-t',str(length),*COMMON,str(WORK/f'{name}.mp4'))
     return {'length':length,'pace':pace,'offset':offset,'folder':folder}
 
+def make_poster(movie, poster, timestamp):
+    run('ffmpeg','-v','error','-y','-ss',str(timestamp),'-i',str(movie),'-frames:v','1',str(poster))
+    with Image.open(poster) as frame:
+        preview = frame.convert('RGB')
+    draw = ImageDraw.Draw(preview)
+    # Back the play control with a solid surface so it reads over either app pane.
+    draw.rounded_rectangle((790, 470, 1130, 610), radius=70, fill=NAVY, outline=TEAL, width=6)
+    draw.polygon([(839, 504), (839, 576), (897, 540)], fill=TEAL)
+    draw.text((928, 540), 'Play', font=font(60, bold=True), fill=WHITE, anchor='lm')
+    preview.save(poster)
+
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     music=WORK/'life-of-riley.mp3'
@@ -146,7 +158,7 @@ def main():
              '[music][side]sidechaincompress=threshold=0.015:ratio=7:attack=10:release=450[ducked];'
              '[voice][ducked]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.93[a]')
     run('ffmpeg','-v','error','-y','-i',str(WORK/'picture.mp4'),'-i',str(retro['folder']/'conversation.wav'),'-i',str(french['folder']/'conversation.wav'),'-i',str(music),'-filter_complex',filters,'-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-ar','48000','-ac','2','-b:a','128k','-t',str(total),'-map_metadata','-1','-movflags','+faststart',str(OUT/'listening-demo.mp4'))
-    run('ffmpeg','-v','error','-y','-ss',str(french_start+french['length']-3),'-i',str(OUT/'listening-demo.mp4'),'-frames:v','1',str(OUT/'listening-demo-poster.png'))
+    make_poster(OUT/'listening-demo.mp4', OUT/'listening-demo-poster.png', french_start+french['length']-3)
     info={'duration_seconds':total,'french_scene_start':french_start,'retro_duration':retro['length'],'french_duration':french['length'],'bytes':(OUT/'listening-demo.mp4').stat().st_size}
     (WORK/'edit-info.json').write_text(json.dumps(info,indent=2));print(json.dumps(info))
 

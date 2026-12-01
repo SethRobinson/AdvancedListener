@@ -43,7 +43,7 @@ Use a local Git repository. Initialize one when needed and commit completed feat
 - [Live listening, interpretation, and Study](docs/LISTENING.md): start with `ListenerViewModel.swift`. Keep microphone input active during live interpretation and pause it for manual bubble playback.
 - [Demo recording](docs/DEMO.md): capture both scenes through the real app and keep the live captions in the edit.
 - [Data handling](docs/PRIVACY.md): microphone audio goes to OpenAI. Saved conversation logs contain text.
-- [Publishing](docs/PUBLISHING.md) and [media credits](docs/MEDIA-CREDITS.md): clear signing details in the public copy and keep the music attribution with the movie.
+- [Publishing](docs/PUBLISHING.md) and [media credits](docs/MEDIA-CREDITS.md): clear public signing details, preserve music credits, and link the README play button to the published MP4 using the commit-pinned playback URL.
 
 ## Project Shape
 

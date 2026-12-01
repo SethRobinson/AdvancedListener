@@ -10,15 +10,15 @@ If you want spoken translation, you can listen in one language or turn on the tw
 
 **The app is free and MIT licensed. OpenAI usage can cost around US$5 an hour or more.** You bring your own API key and pay OpenAI directly. Multiple streams and extra correction work add up, even in Silent mode. See [models and cost](#models-and-cost) before leaving it running.
 
-**[Watch the demo](#see-it)** · **[Features](#what-it-does)** · **[Models and cost](#models-and-cost)** · **[Build from source](#build-and-run)** · **[Safety](#safety)**
+**[Watch the demo](https://cdn.jsdelivr.net/gh/SethRobinson/AdvancedListener@97edef239112eb5ac49c17a902f81fdaecd225be/docs/media/listening-demo.mp4)** · **[Features](#what-it-does)** · **[Models and cost](#models-and-cost)** · **[Build from source](#build-and-run)** · **[Safety](#safety)**
 
 ## See it
 
 Turn on the sound to hear both conversations as the app captions them.
 
-<a href="docs/media/listening-demo.mp4"><img src="docs/media/listening-demo-poster.png" alt="Watch 1 Person English/Japanese listening and 2 People French/English conversation" width="900"></a>
+<a href="https://cdn.jsdelivr.net/gh/SethRobinson/AdvancedListener@97edef239112eb5ac49c17a902f81fdaecd225be/docs/media/listening-demo.mp4"><img src="docs/media/listening-demo-poster.png" alt="Watch 1 Person English/Japanese listening and 2 People French/English conversation" width="900"></a>
 
-[Play or download the movie](docs/media/listening-demo.mp4).
+[Play the demo (1:32)](https://cdn.jsdelivr.net/gh/SethRobinson/AdvancedListener@97edef239112eb5ac49c17a902f81fdaecd225be/docs/media/listening-demo.mp4) · [Download the MP4](https://raw.githubusercontent.com/SethRobinson/AdvancedListener/97edef239112eb5ac49c17a902f81fdaecd225be/docs/media/listening-demo.mp4)
 
 First, a short **English/Japanese argument in 1 Person / Silent mode**: she asks him to choose, and he chooses his retro computers. Then, **French/English in 2 People mode**, with different voices: a repairer and customer discuss his father's old radio. The far side of the app faces the person across the table.
 

@@ -44,14 +44,8 @@ A fresh simulator is created and deleted for each run. App termination and simul
 
 ## README video hosting
 
-The finished movie and poster are in `docs/media/`. The README currently uses a clickable poster linking to the MP4 in the repository. This works as a reviewable local link now and a file link after publishing; it does not promise an embedded README player.
+The README poster and both play links open the published MP4 in the browser's video player. They use jsDelivr's GitHub endpoint pinned to the commit containing the movie. The separate download link goes to GitHub. A relative link to the MP4 opens GitHub’s file viewer and can leave readers without playback controls.
 
-For an inline GitHub player after approving the movie:
+When replacing the movie, run the renderer to generate the MP4 and the screenshot with its play button. Once the movie commit is public, update the README playback and download URLs to that commit. Check the playback URL in a signed-out browser: press Play, seek into the French conversation, and check that it resumes. A byte-range request should return HTTP 206 and `Content-Type: video/mp4`.
 
-1. Upload `listening-demo.mp4` using GitHub's attachment control in an issue/PR draft. Uploading happens immediately; do this only when ready to make the file available.
-2. Copy the generated `https://github.com/user-attachments/assets/...` URL into the README on its own line. Preview the rendered README to check playback. You do not need to submit the draft issue/comment.
-3. Point the poster and download link to the same uploaded video. Once reviewed, the MP4 may be left out of Git to avoid growing repository history; retain the poster, generation scripts and demo notes.
-
-[GitHub's attachment documentation](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files) lists a 10 MB video limit for free plans and 100 MB for paid plans. H.264 MP4 is recommended for browser compatibility; this movie uses H.264/AAC with fast-start metadata and is below 10 MB. YouTube or a static host is another option: link the poster to its watch URL. A YouTube iframe is not a reliable GitHub README embed.
-
-Nothing in the capture, render, or publication scripts uploads media. See [demo notes](DEMO.md) for how this movie was made, the caption fixes, and the checks applied to the unedited capture.
+See [demo notes](DEMO.md) for the recording and [media credits](MEDIA-CREDITS.md) for the soundtrack license.
