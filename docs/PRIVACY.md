@@ -1,6 +1,6 @@
 # Data handling
 
-Advanced Listener is a bring-your-own-key OpenAI client. This describes the source in this repository; it is not a claim that cloud processing is private to your device.
+Advanced Listener sends audio to OpenAI using your API key. It saves conversation transcripts on your device if you enable logging.
 
 ## API key
 

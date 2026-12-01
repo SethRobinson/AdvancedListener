@@ -1,18 +1,12 @@
 # Advanced Listener
 
-**Real-time translation built for quality, powered by OpenAI's latest live voice technology.**
+Advanced Listener shows bilingual captions on iPhone, iPad, and Mac. It can also interpret a conversation out loud or explain a phrase you just heard.
 
-**Why tho?**  
-  
-I live in Japan and often I don't always want to use an app for speaking translations, it's annoying for other people.  My favorite mode for this app is where I just quitely pull it out and slap it on the table. (the app, I mean).  It's completely silent and passive. The conversation happens naturally and I can look down to verify I'm understanding things correctly if needed.  Less friction and perfect for when I'm at an important meeting and people are talking fast in Japanese.
-  
-That said, you can turn on modes where it will translate one side, or both as well.
+**Why tho?**
 
-I've been tweaking this for about six months, adjusting and switching it to use better models as they come out.  I have no plans to put it in the app store or anything, because it requires an expensive to use OpenAI API key I doubt it's the solution most people wan tto use.  it's just something that works for me so might as well put it on github.
+I live in Japan. When people are talking fast in a meeting, the last thing I want to do is interrupt them to pass a phone around. My favorite way to use this app is to slap it on the table (the phone, I mean), tap **Listen** in the **1 Person** view, and leave it on **Silent**. I can glance down at the Japanese and English whenever I think I missed something.
 
-This is a native app for **iPhone, iPad, and Mac** that combines continuous listening, corrected bilingual captions, spoken interpretation, and language study. It uses **GPT-Live 1.1** for experimental two-way voice interpretation, **GPT-Realtime-Translate** for dedicated translation streams, and additional AI processing to check and refine the conversation. The goal is top-tier real-time translation, with quality taking priority over API cost.
-
-**Follow the conversation without interrupting it.** Turn on **Listen** in the **1 Person** view and leave spoken output on **Silent**. The people you are with can keep talking naturally while you read the original speech and its translation. No passing the device around or asking everyone to take turns pressing a button.
+If you want spoken translation, you can listen in one language or turn on the two-way interpreter. I've been tweaking this for about six months and trying new OpenAI models as they come out. I don't plan to put it on the App Store. The API is expensive, but this setup works for me, so I'm sharing the source.
 
 **The app is free and MIT licensed. OpenAI usage can cost around US$5 an hour or more.** You bring your own API key and pay OpenAI directly. Multiple streams and extra correction work add up, even in Silent mode. See [models and cost](#models-and-cost) before leaving it running.
 
@@ -20,7 +14,7 @@ This is a native app for **iPhone, iPad, and Mac** that combines continuous list
 
 ## See it
 
-**They talk. You follow along.** Two real app demos with natural OpenAI voices and music—sound on:
+Turn on the sound to hear both conversations as the app captions them.
 
 <a href="docs/media/listening-demo.mp4"><img src="docs/media/listening-demo-poster.png" alt="Watch 1 Person English/Japanese listening and 2 People French/English conversation" width="900"></a>
 
@@ -30,7 +24,7 @@ First, a short **English/Japanese argument in 1 Person / Silent mode**: she asks
 
 Both scenes process prerecorded **OpenAI-generated voices** through the real app. Footage runs at normal speed and captions are unedited. The movie enlarges the active side for readability; the full app view keeps its actual orientation. [Demo notes](docs/DEMO.md) · [Music credit and license](docs/MEDIA-CREDITS.md).
 
-Actual app UI with **authored sample text**. These screenshots illustrate the interface; they are not recordings of live translation or an accuracy benchmark.
+The screenshots below use sample dialogue to show the three views.
 
 | Listen and read | Talk face to face | Study a phrase |
 | --- | --- | --- |
@@ -40,8 +34,6 @@ Actual app UI with **authored sample text**. These screenshots illustrate the in
 <summary>Animated tour of the three sample screens</summary>
 
 <img src="docs/images/walkthrough.gif" alt="A slideshow of listening, face-to-face conversation, and phrase study" width="480">
-
-This is a screenshot slideshow, not a real-time performance demonstration.
 
 </details>
 
@@ -61,15 +53,15 @@ Spoken interpretation and corrected captions can use different wording. Language
 
 ## Speak and listen at the same time
 
-Select **Two-way interpreter** in the speaker menu for continuous spoken interpretation. It uses **GPT-Live 1.1**, which can **listen while it speaks**—full duplex. The microphone continues feeding audio while a translation plays, so people can keep talking instead of waiting for the app to finish each reply. [OpenAI's GPT-Live guide](https://developers.openai.com/api/docs/guides/live).
+Select **Two-way interpreter** in the speaker menu for continuous spoken interpretation. It uses **GPT-Live 1.1**, which can **listen while it speaks**. This is called full duplex. The microphone continues feeding audio while a translation plays, so people can keep talking instead of waiting for the app to finish each reply. [OpenAI's GPT-Live guide](https://developers.openai.com/api/docs/guides/live).
 
-A turn-based system commonly uses **VAD (voice activity detection)** to decide when speech starts or stops, then takes a turn responding. A pause can be mistaken for the end of a thought, and renewed speech can interrupt a response. GPT-Live's continuous input/output avoids requiring that strict listen-then-speak rhythm. It is not a promise of zero interruptions or perfect handling of overlapping speakers. The separate caption pipeline still detects boundaries to organize and correct text. [VAD documentation](https://developers.openai.com/api/docs/guides/realtime-vad).
+A turn-based system commonly uses **VAD (voice activity detection)** to decide when speech starts or stops, then takes a turn responding. A pause can be mistaken for the end of a thought, and renewed speech can interrupt a response. GPT-Live's continuous input/output avoids requiring that strict listen-then-speak rhythm. Overlapping voices can still be hard to interpret. The separate caption pipeline still detects boundaries to organize and correct text. [VAD documentation](https://developers.openai.com/api/docs/guides/realtime-vad).
 
 Full duplex applies while live interpretation is running. Stopping, muting input, or backgrounding without Background Mode ends or pauses listening; manually playing a bubble also temporarily pauses the microphone.
 
 ## Why not just use ChatGPT Voice?
 
-**Try ChatGPT Voice first if you mainly want spoken translation at a predictable price.** For example, ask it: “Interpret between Japanese and English. Translate what each person says without answering their questions.” This is a suggested workflow, not a promise of perfect interpretation.
+**Try ChatGPT Voice first if you mainly want spoken translation at a predictable price.** For example, ask it: “Interpret between Japanese and English. Translate what each person says without answering their questions.”
 
 As of **December 1, 2026**, ChatGPT's **Live** voice option also uses GPT-Live 1.1 on Plus and can speak and listen simultaneously. Full duplex is not exclusive to this app. Plus includes **3 hours of Live in Chat per rolling 24 hours**, subject to the current plan and availability rules. [ChatGPT Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice).
 
@@ -80,9 +72,9 @@ As of **December 1, 2026**, ChatGPT's **Live** voice option also uses GPT-Live 1
 | Setup | Sign in to ChatGPT and open Voice. | Build the app and supply an API key with access to its models. |
 | Control | ChatGPT's interface, models, and plan limits. | Open source Swift code, explicit model selections, context and terminology hints. |
 
-At roughly $5/hour, **four hours of API use can cost as much as a month of Plus**; 30 hours could be $150 or more. That's a budget comparison, not equivalent usage allowances or a measured bill. If the dedicated interface isn't valuable to you, ChatGPT may be the better choice. [Plus pricing](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus).
+At roughly $5/hour, **four hours of API use can cost as much as a month of Plus**; 30 hours could be $150 or more. Your bill depends on which features you use. If the dedicated interface isn't valuable to you, ChatGPT may be the better choice. [Plus pricing](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus).
 
-Both can make transcription and translation mistakes. No head-to-head test establishes that this app is more accurate. ChatGPT and API billing remain separate; eligible Pro/Business subscriptions may offer API credit benefits, but those are not unlimited API use. This app uses API-key billing, not a ChatGPT login. [Billing and credits](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform).
+Both can miss words or get a translation wrong. I haven’t tested their accuracy head to head. ChatGPT and API billing remain separate; eligible Pro/Business subscriptions may offer API credit benefits, but those are not unlimited API use. This app uses API-key billing, not a ChatGPT login. [Billing and credits](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform).
 
 ## Models and cost
 
@@ -90,14 +82,14 @@ Model selections were checked against [OpenAI's model catalog](https://developer
 
 | Job | Model |
 | --- | --- |
-| Experimental two-way spoken interpreter | **[GPT-Live 1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1)** — OpenAI's latest GPT-Live release as of December 1, 2026; it can listen while speaking. |
-| Dedicated streaming translation | **[GPT-Realtime-Translate](https://developers.openai.com/api/docs/models/gpt-realtime-translate)** — translated speech and text while the original speaker is still talking. |
+| Experimental two-way spoken interpreter | **[GPT-Live 1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1)** listens while speaking. It was OpenAI's latest GPT-Live release on December 1, 2026. |
+| Dedicated streaming translation | **[GPT-Realtime-Translate](https://developers.openai.com/api/docs/models/gpt-realtime-translate)** produces translated speech and text while the speaker is still talking. |
 | Continuous source transcription | **GPT-Live-Transcribe** |
 | Bounded recovery transcription / hold-to-speak input | **GPT-Transcribe** |
 | Contextual corrections, final caption translation, and Study | **[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)** |
 | Optional cloud bubble speech | **GPT-Realtime-2.1 mini**, streaming through the Realtime API |
 
-The spoken modes use different output paths: the two-way interpreter replaces the fixed-language translation streams. Both keep the source transcriber and caption correction running. Recent speech is checked against conversation context and translation evidence; uncertain passages can get another transcription pass. That extra work is intentional: the aim is to preserve meaning and produce a useful conversation record.
+The spoken modes use different output paths: the two-way interpreter replaces the fixed-language translation streams. Both keep the source transcriber and caption correction running. Recent speech is checked against conversation context and translation evidence; uncertain passages can get another transcription pass.
 
 **Budget for roughly US$5/hour or more, depending on the mode and usage.** At the [published rates](https://developers.openai.com/api/docs/pricing) checked December 1, 2026, one live transcriber plus two translation streams works out to **$5.10/hour for those audio streams alone**: `60 × ($0.017 + 2 × $0.034)`. Sol correction, recovery transcription, study, and additional speech requests cost extra. This is an estimate, not a measured total or a spending cap; the interpreter mode has a different cost profile.
 
@@ -125,11 +117,11 @@ It's reasonable to be cautious about an app that uses your microphone and API ke
 
 I'm **Seth A. Robinson**. I've written more than 50 games and utilities over the last 35 years. You can browse my work at [RTsoft](https://www.rtsoft.com/), see my [other open-source projects](https://github.com/SethRobinson), or read about [Robinson Technologies](https://en.wikipedia.org/wiki/Robinson_Technologies). I've lived in Japan for over twenty years and keep making tools to help me get by here. This is one of them.
 
-This release is source only, so you can inspect the code and compile it yourself. Here's what happens to your data:
+You can read the source and build the app yourself. Here's where your data goes:
 
 - Your API key is stored in the device's Keychain. You can delete it in Settings.
 - Audio and relevant text are sent **directly to OpenAI** for cloud features. There is no developer-operated relay server.
-- Conversation logs are local text files. Local storage does **not** mean cloud processing is offline or that OpenAI has no retention.
+- Conversation logs are local text files. OpenAI processes the audio online and its retention rules apply.
 - Bubble speech uses an installed Apple voice by default. Cloud speech is optional, and device speech may fall back to OpenAI if no matching voice is available.
 - Use the app with the knowledge and permission of the people being recorded.
 

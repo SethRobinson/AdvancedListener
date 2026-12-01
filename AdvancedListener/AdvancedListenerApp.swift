@@ -97,7 +97,7 @@ struct ListenerSplashView: View {
                     Text("Advanced Listener")
                         .font(.system(.largeTitle, design: .rounded, weight: .bold))
                         .foregroundStyle(.white)
-                    Text("Listen. Understand. Learn.")
+                    Text("Live transcription and translation")
                         .font(.title3)
                         .foregroundStyle(.white.opacity(0.76))
                 }

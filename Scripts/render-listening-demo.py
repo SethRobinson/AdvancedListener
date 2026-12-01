@@ -41,16 +41,16 @@ def card(ending=False,phase=0):
     text(d,(120,100),'ADVANCED LISTENER',34,TEAL,True)
     waveform(d,1510,415,1.7,phase)
     if ending:
-        text(d,(120,280),'Less interrupting.\nMore understanding.',84,bold=True)
+        text(d,(120,280),'Build Advanced Listener\nin Xcode.',84,bold=True)
         text(d,(125,535),'iPhone, iPad & Mac  /  Free source  /  MIT',34,MUTED)
         text(d,(125,620),'Bring your own OpenAI API key.',32)
         text(d,(125,675),'API usage can cost about US$5/hour or more.',29,MUTED)
         text(d,(125,810),'Created by Seth A. Robinson',27,TEAL)
-        text(d,(125,890),'Music: “Life of Riley” — Kevin MacLeod (incompetech.com)',23,MUTED)
+        text(d,(125,890),'Music: “Life of Riley” by Kevin MacLeod (incompetech.com)',23,MUTED)
         text(d,(125,930),'CC BY 4.0 · creativecommons.org/licenses/by/4.0/ · excerpt, fades and volume ducking',21,MUTED)
     else:
         text(d,(120,300),'Listen quietly.\nTalk face to face.',100,bold=True)
-        text(d,(125,610),'Translation that fits into the conversation.',39,TEAL)
+        text(d,(125,610),'Live captions in two languages.',39,TEAL)
         text(d,(125,765),'English + Japanese  /  French + English  /  Sound on',31,MUTED)
         text(d,(125,925),'Real app capture. Prerecorded OpenAI voices. No edited captions.',24,MUTED)
     return im
@@ -65,7 +65,7 @@ def title(name, duration):
                 im=base();d=ImageDraw.Draw(im)
                 text(d,(120,100),'2 PEOPLE MODE',34,TEAL,True)
                 text(d,(120,320),'Now, face to face.\nFrench + English.',90,bold=True)
-                text(d,(125,660),'A different conversation. A different pair of voices.',34,MUTED)
+                text(d,(125,660),'A customer brings his father’s radio in for repair.',34,MUTED)
                 waveform(d,1530,420,1.4,frame/FPS*2.5)
             else: im=card(name=='outro',frame/FPS*2.5)
             encoder.stdin.write(im.tobytes())

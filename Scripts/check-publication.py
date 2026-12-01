@@ -45,10 +45,13 @@ def main():
     ], cwd=ROOT)
     files = sorted(set(Path(p) for p in raw.decode().split("\0") if p))
     blocked = [p for p in files if p.suffix.lower() in SENSITIVE_SUFFIXES
+               or p.name.lower() in {"agents_local.md", "agents_secret.md"}
                or p.name == ".env" or p.name.startswith(".env.")
                or set(p.parts) & PRIVATE_DIRECTORIES]
     for path in blocked:
         print(f"Review private/credential file before publishing: {path}")
+    if blocked:
+        return 1
     private_hits = []
     for path in files:
         original = ROOT / path

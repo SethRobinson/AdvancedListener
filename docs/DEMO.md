@@ -5,11 +5,11 @@ The movie has two short, fictional scenes:
 1. **1 Person / Silent, English ↔ Japanese:** a three-line argument about retro computers. She asks for a divorce and makes him choose; he chooses the machines. Cedar and Marin provide the voices.
 2. **2 People / Silent, French ↔ English:** a radio repairer and customer discuss restoring his father's radio while preserving the scratched tuning knob. Coral and Ash provide a different pair of voices. The app's upper pane faces the person across the table.
 
-All voices are **AI-generated performances**, not recordings of real people. The first scene includes an angry delivery and a divorce threat; the second is a quiet shop conversation. The music is a licensed professional recording; see [media credits](MEDIA-CREDITS.md).
+OpenAI generated the four voices. The soundtrack is Kevin MacLeod’s “Life of Riley.” See the [music credit and license](MEDIA-CREDITS.md).
 
 ## What the recording shows
 
-- The real app processes prerecorded OpenAI speech through its paced file-audio input and live APIs. This demonstrates the network pipeline, not microphone performance in a noisy room.
+- The real app processes prerecorded OpenAI speech through its paced file-audio input and live APIs. The app receives the dialogue from a file, so room noise and microphone pickup are outside the scope of this demo.
 - The app footage stays at normal speed with no replacement captions. Startup is trimmed and the last frame may be held briefly when the simulator stops emitting new frames.
 - Speech is mixed into the movie afterward, aligned to the measured file-input start and pacing. The licensed music is reduced beneath the dialogue and is not sent to the recognizer.
 - Title cards and explanatory callouts sit outside the app screen. The landscape edit shows the full portrait app beside enlarged live captions. In the second scene, the enlargement follows the speaking side; the far-side crop is rotated upright and labeled, while the full app retains its actual orientation. A Debug-only simulator hook selects a larger caption font; it does not supply transcript text or translations.
@@ -19,7 +19,7 @@ All voices are **AI-generated performances**, not recordings of real people. The
 
 An earlier Kyoto demo exposed a truncated recovery-audio window and a later source/translation swap. The app now preserves manual-commit audio ranges, keeps both language hints in recovery, freezes older unrelated turns, and checks language orientation against the original/recovered ASR evidence. Regression tests cover these cases. Replaying the original six-turn recording restored the missing opening Japanese phrase without any language swaps.
 
-`Scripts/check-listening-demo.py` checks each capture against its own script: three alternating utterances in the first scene, four in the second. It joins only adjacent same-language bubbles when pauses split a line, then checks source-text resemblance, translations, language flips, API failures, and correct speaker lanes in 2 People mode. The finished movie is also reviewed visually. These checks validate the staged examples; they do not establish perfect accuracy or superiority over ChatGPT Voice.
+`Scripts/check-listening-demo.py` checks each capture against its own script: three alternating utterances in the first scene, four in the second. It joins only adjacent same-language bubbles when pauses split a line, then checks source-text resemblance, translations, language flips, API failures, and correct speaker lanes in 2 People mode. Watch the edit to check timing and readability.
 
 ## Reproduce
 
@@ -37,7 +37,7 @@ build/media-env/bin/python Scripts/make-demo-voices.py --scene retro
 build/media-env/bin/python Scripts/make-demo-voices.py --scene french
 ```
 
-The generator checks the returned speech transcript against the script and rejects takes that answer or paraphrase it. `--turns 2,3` regenerates only selected turns. Review the actual generated audio as well; transcript agreement alone does not establish pronunciation or performance quality.
+The generator checks the returned speech transcript against the script and rejects takes that answer or paraphrase it. `--turns 2,3` regenerates only selected turns. Listen to each take to check the pronunciation and delivery.
 
 Build and capture the normal Debug simulator app:
 

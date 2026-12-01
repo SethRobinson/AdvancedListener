@@ -2,11 +2,52 @@
 
 Advanced Listener is a SwiftUI app by Seth A. Robinson for iPhone, iPad, Mac Catalyst, and native macOS. It is a personal BYOK OpenAI language-listening tool: the API key is stored in Keychain, audio is captured or replayed from a file, and the UI shows live transcription, live translation, hold-to-speak phrase translation, transcript-bubble speech, and study responses.
 
-If project structure, model choices, scripts, signing details, or automation hooks change, update this file in the same change. Re-open it when returning to the project after major edits so future work starts from current assumptions.
+## Shared project memory
+
+Read this file before inspecting other files, running commands, planning, or taking any other project action at the start of each new task or thread. Then read `agents_local.md` if it exists. Continue follow-up replies as the same task. Reread the instructions if the repository or working directory changes, this file changes, or you lose its contents from context.
+
+Use this file as the shared project memory. The only project instruction that may live in hidden or vendor-specific memory is the reminder to read this file first. Record build and test commands, conventions, decisions, pitfalls, and preferences here or in a linked feature guide. Correct stale information when you find it. Mark temporary workarounds and uncertain findings as such.
+
+Keep this file around 30 KB. Keep shared rules, workflows, and a feature index here. Put feature details in `docs/<topic>.md`. Read the linked guide before working on that feature. Update it when you finish and keep each index entry to one or two lines covering the location and the constraint that's easy to miss. Update any instructions affected by a change in the same commit.
+
+Keep checkout and developer notes in the ignored `agents_local.md`. Examples include local build machines, SSH destinations, and signing setup. Use `agents_secret.md` for local notes that require authentication details. Keep both files out of Git.
+
+## Writing
+
+Use everyday language and name what the app does. Drop sales pitches, filler, and generic AI phrasing. Avoid em dashes. Use a period, comma, or parentheses where the sentence needs a break. Preserve the author's voice, technical names, and license terms.
+
+## Testing
+
+Design automated tests for new features and bug fixes when possible. For audio changes, also check the behavior through the app. See the smoke test instructions below.
+
+## Security
+
+Never commit sensitive data, including credentials, tokens, passwords, private keys, cookies, customer data, private personal information, and machine-specific authentication material. Keep secrets out of commit messages, logs, issues, pull requests, generated documentation, and tracked files. Review staged changes for secrets before each commit.
+
+## Safety
+
+Never run a recursive or wildcard delete against a bare variable or a target that depends on the current directory. This applies to `rm -rf`, `rmdir /s`, `del /s`, `Remove-Item -Recurse`, `remove_all`, and `removeRecursively`. Use a verified absolute parent and a bounded target.
+
+## Computer control
+
+- Ask before reading, writing, or clearing the user's clipboard. Wait for an explicit yes in the current conversation. This includes `Set-Clipboard`, `clip`, `Get-Clipboard`, clipboard permission grants, and copying text for a later paste. To supply text for the user to paste, give them a file and its full path.
+- Desktop screenshots and desktop input require express permission in the current request. This includes Computer Use, UI automation, SendInput, clicks, and typing, even through an MCP wrapper. Permission to inspect an app, compare behavior, complete a task, or work autonomously does not grant desktop control.
+- Within the requested task, use an application's MCP to inspect, create, edit, validate, or export content without another permission question. Direct application scripting, such as Photoshop's COM `DoJavaScript`, is allowed when it does not capture or drive the desktop.
+
+## Git
+
+Use a local Git repository. Initialize one when needed and commit completed features and fixes locally. Never add OpenAI, Codex, Claude, or any other AI assistant as a commit co-author. Push only when the user explicitly asks for a push. A request to commit authorizes a local commit only.
+
+## Feature index
+
+- [Live listening, interpretation, and Study](docs/LISTENING.md): start with `ListenerViewModel.swift`. Keep microphone input active during live interpretation and pause it for manual bubble playback.
+- [Demo recording](docs/DEMO.md): capture both scenes through the real app and keep the live captions in the edit.
+- [Data handling](docs/PRIVACY.md): microphone audio goes to OpenAI. Saved conversation logs contain text.
+- [Publishing](docs/PUBLISHING.md) and [media credits](docs/MEDIA-CREDITS.md): clear signing details in the public copy and keep the music attribution with the movie.
 
 ## Project Shape
 
-- Public-facing setup and feature documentation lives in `README.md`, with data handling in `docs/PRIVACY.md` and publication notes in `docs/PUBLISHING.md`. The repository uses the MIT license.
+- Public-facing setup and feature documentation lives in `README.md`, with data handling in `docs/PRIVACY.md` and publication notes in `docs/PUBLISHING.md`. The source code uses the MIT license.
 - `AdvancedListenerApp.swift` presents a tappable 1.8-second launch splash with the app name and shared `AppVersion.display` used by About. It respects Reduce Motion and does not block app initialization.
 - Study text uses inline Markdown with whitespace preserved so paragraphs and examples remain separated in SwiftUI `Text`.
 - `python3 Scripts/check-publication.py` runs redacted Gitleaks checks over all reachable Git history and tracked/non-ignored working files. Reports stay in ignored `build/`; never publish raw logs or credentials.
@@ -25,31 +66,11 @@ If project structure, model choices, scripts, signing details, or automation hoo
 - User settings live in `AdvancedListener/AppSettings.swift`; fixed OpenAI model selections live in `OpenAIModels` in `AdvancedListener/Models.swift`.
 - Shared models, launch configuration, and prompt interpolation live in `AdvancedListener/Models.swift`.
 - OpenAI transcription and dedicated translation realtime WebSocket code lives in `AdvancedListener/Services/OpenAIRealtimeClient.swift`.
-- OpenAI Sol reconciliation, bounded recovery transcription, study, and HTTP TTS code lives in `AdvancedListener/Services/OpenAIHTTPService.swift`. Cloud TTS uses chunked 24 kHz PCM streaming rather than waiting for the complete response.
+- OpenAI caption correction, recovery transcription, Study, and cloud speech code lives in `AdvancedListener/Services/OpenAIHTTPService.swift`. Cloud TTS uses chunked 24 kHz PCM streaming rather than waiting for the complete response.
 - Apple speech voice selection and on-device `AVSpeechSynthesizer` playback live in `AdvancedListener/Services/SystemSpeechSynthesizer.swift`. Create a fresh synthesizer for every utterance: reusing one across the live microphone's `playAndRecord` -> `playback` -> `playAndRecord` audio-session cycles causes later utterances to become truncated or garbled on physical iOS devices.
 - Mic/file audio capture and 24 kHz mono PCM16 conversion live in `AdvancedListener/Services/AudioCaptureEngine.swift` and `AdvancedListener/Services/PCMConverter.swift`. iOS live capture defaults to `playAndRecord`/`voiceChat`, requests voice processing with AGC, preserves external headset routes and otherwise prefers the built-in mic when available, and sets input gain to maximum when the active route exposes gain control. While live microphone listening is active, `ListenerViewModel` monitors audio chunk liveness and restarts capture if the engine is running but stops delivering buffers. Launch automation can set `ADVANCED_LISTENER_AUDIO_CAPTURE_PROFILE=measurement` for self-speaker smoke tests where iOS echo cancellation would otherwise suppress the test audio.
 - Local text-only conversation log persistence lives in `AdvancedListener/Services/ConversationLogStore.swift` and stores one JSON file per conversation session under Application Support.
 - API keys must stay out of git; use Keychain or launch environment injection only.
-
-## OpenAI Behavior
-
-- All live listening modes keep exactly one authoritative `gpt-live-transcribe` session, receiving continuous 24 kHz PCM16 including silence, both configured language IDs, far-field noise reduction, context/keywords and logprobs. Current OpenAI documentation requires `turn_detection=null` for this model, so begin with manual commits rather than probing unsupported server VAD. Commit only after audio-level silence and translator-idle evidence agree, with a 950 ms maximum translator hold. Ignore sub-200 ms detections and isolated spikes; serialize commits and never send less than 100 ms. Clear idle-only buffers, including on file completion. `ManualTranscriptionTimeline` binds each local PCM range to the acknowledged server item ID before recovery; never substitute arrival time or a last-four-seconds slice for a known turn. Recover manually bounded observations once with `gpt-transcribe` and both language hints. The old capability-error handler remains defensive compatibility code.
-- `LiveCaptionEvidence` keeps only the newest two observations editable, expanding only for an already merged turn. Older unrelated captions stay frozen. Original/recovered ASR establishes spoken language; translated candidates cannot establish which language was spoken. Clear, consistent monolingual ASR can correct a reversed source/translation pair; mixed or conflicting evidence is not forced to one language. Recovery completion logs include text only when explicit smoke text logging is enabled.
-- Supported output directions also open `gpt-realtime-translate` sidecars at `/v1/realtime/translations`, one per supported configured output language in both 1 Person and 2 People modes when silent or using listen-along. Each sidecar receives exact 200 ms / 9,600-byte PCM frames. Its transcript deltas stay hidden and serve only as independent evidence for Sol; after a source line finalizes, the Translation pane immediately creates an animated `Translating` placeholder bubble and replaces that same bubble only when canonical reconciliation completes. Placeholder entries intentionally have empty text and must remain visible via `TranscriptEntry.hasVisibleContent`. In 1 Person mode both configured languages are peers: either may be spoken, both remain on `sourceSpeaker`, and each is translated into the other without mismatch warnings. Any input transcript deltas emitted by the deployment provide additional ASR evidence, and silent mode discards translated audio. Unsupported output directions remain on the Sol-only path. A failed sidecar reconnects independently while transcription and Sol translation continue.
-- The speaker menu next to the view selector defaults to Silent. “Hear <language>” plays only that configured target’s translation stream. “Two-way interpreter” is experimental: select it before or during Listen to replace the fixed-target translation streams with one bilingual `gpt-live-1.1` session at `/v1/live/sessions`. Its `session.start`/ `session.started` handshake precedes audio appends. Changing spoken modes immediately clears queued playback. Entering or leaving the interpreter while listening automatically reconfigures the output sessions and preserves the microphone, authoritative transcript, and conversation. It takes Conversation Context and Names / Terms as interpretation hints, interprets questions and commands, and can be muted while listening. The authoritative transcriber and Sol still produce corrected captions, logs and study context in all modes. Spoken wording can differ from the corrected caption.
-- Live spoken output uses a 24 kHz player node on the microphone capture engine with iOS voice processing. Connect the node to the mixer **before** starting capture; attaching it for the first time from the output delta handler can crash a physical iPad. Capture continues while interpretation plays. Reserve at least 320 ms of PCM before playback (800 ms for the translator’s 400 ms packets), refill during silence and increase the reserve after a speech underrun. Log `live.speech.underrun` and count `live.speech.played` only after an audible buffer finishes. Bound the queue and flush old audio when muting, changing output, reconnecting or stopping. The separate bubble/hold speech interruption rules below still apply.
-- Final live state is a canonical turn ledger. The newest two observations remain editable; older turns freeze. After 350 ms of evidence collection, one serialized `gpt-6.2-sol` Responses request with low reasoning, priority processing, `store=false`, eight frozen turns, two mutable turns, raw observations, logprobs, recovery transcripts, and realtime translation candidates transactionally splits/merges, routes, repairs, and translates the mutable turns. Priority processing is limited to this latency-critical live path; study, hold fallback, and offline judges retain their existing/default service tier. Evidence arriving during a request is coalesced into at most one follow-up revision unless a new finalized observation or recovery transcript creates a new trigger; stale responses cannot overwrite newer state.
-- Up to 15 seconds of PCM stays memory-only. The rolling `Data` buffer may have a nonzero `startIndex` after trimming, so recovery slicing must convert relative byte offsets through `recoveryAudioBuffer.startIndex` before calling `subdata(in:)`. Low confidence, implausibly short text, maximum-duration boundaries, mixed/ambiguous routing, or Sol uncertainty may trigger one bounded `gpt-transcribe` recovery request with the same languages, context, keywords, and recent canonical source turns.
-- Live realtime sessions auto-reconnect on recoverable stream endings or transient send/receive failures; bad API keys, invalid requests, local audio failures, and similar serious errors leave the app failed and surface the in-app log. On stop, translation sidecars receive `session.close` and drain trailing output before disconnection.
-- Hold-to-speak reuses the same audio input path and a short-lived manual-turn `gpt-transcribe` session. Supported output languages also use a short-lived realtime translator; translated audio is buffered and played only after release, after `session.close` has been acknowledged with `session.closed`. Unsupported directions or translator failure use Sol text translation plus the configured speech output.
-- Hold-to-speak controls are visible only while live listening is inactive; hide the standard-mode footer and both 2 Person side rails whenever the global connection state is connecting, listening, or reconnecting.
-- In 2 People mode, hold-to-speak phrase results are visible on both conversation panes; live listening turns remain side-specific.
-- Every transcript and translation bubble uses the same long-press action strip for Speak, Copy, and Study in both conversation modes; do not add permanent per-bubble action icons, native selection menus, or a separate upper-pane menu. Copy briefly shows an opaque in-bubble confirmation, and Speak shows generating/playing activity on the selected bubble while speech is prepared and played.
-- Bubble Speak defaults to the best installed Apple voice matching its language. Optional cloud speech now uses `gpt-realtime-2.1-mini` over `/v1/realtime`, waits for session configuration acknowledgement, and reads supplied text without answering it. Output is 24 kHz PCM, delivered to `PCMPlayer` in chunks of at most 100 ms; speed is 0.25–1.5x for cloud speech. Streams close on completion, error, cancellation or a 90-second deadline. The buffered speech-dump helper collects this same stream; it no longer uses the retiring `/v1/audio/speech` endpoint. Default `gpt-5.6-sol` Study settings migrate to `gpt-6.2-sol`, while custom choices remain intact.
-- Spoken playback temporarily stops/mutes live microphone capture, uses a playback audio session, and automatically restarts capture afterward while leaving realtime network sessions connected; the liveness watchdog must not restart capture during this intentional pause.
-- Study uses `gpt-6.2-sol` by default with the configurable prompt template plus selected text, source language, target language, and nearby transcript context.
-- Conversation logging is local and on by default and live entries are persisted from canonical turns, not raw observations. The main options menu exposes `View Logs`; settings expose `System Logs`, which shows the most recent 200 diagnostic log lines from the in-memory logger.
-- Live listening stops when the app becomes inactive/backgrounded unless the user enables Background Mode in settings. iOS background listening relies on the `audio` `UIBackgroundModes` Info.plist entry plus the app's `playAndRecord` audio session.
 
 ## Automation Hooks
 

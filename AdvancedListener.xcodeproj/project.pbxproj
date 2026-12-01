@@ -292,7 +292,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "dest=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/SmokeAudio\"\nsrc=\"$SRCROOT/AdvancedListener/Resources/SmokeAudio\"\nif [ \"$CONFIGURATION\" = \"Debug\" ]; then\n  rm -rf \"$dest\"\n  mkdir -p \"$dest\"\n  rsync -r --inplace --delete --exclude '.DS_Store' \"$src/\" \"$dest/\"\nelse\n  rm -rf \"$dest\"\nfi\n";
+			shellScript = "set -eu\ncase \"$TARGET_BUILD_DIR\" in /*) ;; *) exit 1 ;; esac\ncase \"$UNLOCALIZED_RESOURCES_FOLDER_PATH\" in \"\"|/*) exit 1 ;; esac\ncase \"/$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/\" in */../*) exit 1 ;; esac\nresources=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\ndest=\"$resources/SmokeAudio\"\nsrc=\"$SRCROOT/AdvancedListener/Resources/SmokeAudio\"\nif [ \"$CONFIGURATION\" = \"Debug\" ]; then\n  rm -rf -- \"$resources/SmokeAudio\"\n  mkdir -p \"$dest\"\n  rsync -r --inplace --delete --exclude '.DS_Store' \"$src/\" \"$dest/\"\nelse\n  rm -rf -- \"$resources/SmokeAudio\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

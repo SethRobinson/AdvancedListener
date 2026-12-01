@@ -5,7 +5,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 OUT_DIR="${OUT_DIR:-$REPO_DIR/AdvancedListener/Resources/SmokeAudio}"
 ONLY_RESOURCE_BASE="${ONLY_RESOURCE_BASE:-}"
-TMP_DIR="$(mktemp -d -t advanced-listener-dialog-audio)"
+TMP_PARENT="$(cd "${TMPDIR:-/tmp}" && pwd -P)"
+RUN_DIR="$(mktemp -d "$TMP_PARENT/advanced-listener-dialog.XXXXXXXX")"
+TMP_DIR="$RUN_DIR/audio"
+mkdir "$TMP_DIR"
 REFERENCE_JSON="$OUT_DIR/dialog-reference.json"
 SMOKE_AUDIO_FILELIST="${SMOKE_AUDIO_FILELIST:-$REPO_DIR/AdvancedListener/Resources/SmokeAudio.xcfilelist}"
 SMOKE_AUDIO_OUTPUT_FILELIST="${SMOKE_AUDIO_OUTPUT_FILELIST:-$REPO_DIR/AdvancedListener/Resources/SmokeAudio-output.xcfilelist}"
@@ -20,7 +23,9 @@ export TTS_PROVIDER ELEVENLABS_MODEL_ID ELEVENLABS_ENGLISH_VOICE_NAME ELEVENLABS
 export ELEVENLABS_ENGLISH_VOICE_ID ELEVENLABS_JAPANESE_VOICE_ID
 
 cleanup() {
-  rm -rf "$TMP_DIR"
+  [[ "$RUN_DIR" == "$TMP_PARENT"/advanced-listener-dialog.???????? && -d "$RUN_DIR" && ! -L "$RUN_DIR" ]] || return 1
+  rm -rf -- "$RUN_DIR/audio"
+  rmdir "$RUN_DIR"
 }
 trap cleanup EXIT
 

@@ -29,6 +29,10 @@ fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output/
 
+# Private assistant notes
+agents_local.md
+agents_secret.md
+
 # Local secrets
 .env
 .env.*

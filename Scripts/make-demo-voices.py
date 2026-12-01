@@ -79,7 +79,7 @@ async def generate(key, index, voice, language, text, scene):
         audio.setparams((1,2,24000,0,'NONE','not compressed'));audio.writeframes(pcm)
     record={'voice':voice,'language':language,'text':text,'generated_transcript':transcript,
             'model':MODEL,'duration':len(pcm)/48000}
-    print(f'Turn {index+1}: {voice}, {len(pcm)/48000:.1f}s — {transcript}',flush=True)
+    print(f'Turn {index+1}: {voice}, {len(pcm)/48000:.1f}s: {transcript}',flush=True)
     return record
 
 async def main():
