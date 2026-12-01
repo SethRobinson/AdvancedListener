@@ -1,0 +1,52 @@
+# macOS
+.DS_Store
+
+# Xcode user state
+*.xcuserstate
+*.xcuserdata/
+xcuserdata/
+*.moved-aside
+*.xccheckout
+*.xcscmblueprint
+
+# Build products and local indexes
+build/
+DerivedData/
+CrashLogs/
+*.dSYM/
+*.ipa
+*.xcarchive
+*.profraw
+
+# Swift Package Manager local state
+.build/
+.swiftpm/
+Package.resolved
+
+# Fastlane / deployment output
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output/
+
+# Local secrets
+.env
+.env.*
+*.pem
+*.p8
+*.mobileprovision
+*.p12
+*.pfx
+*.key
+
+# Local recordings, transcripts, and diagnostic exports
+Recordings/
+ConversationLogs/
+LocalData/
+*.log
+*.jsonl
+*.xcresult/
+
+# Python helper caches
+__pycache__/
+*.py[cod]

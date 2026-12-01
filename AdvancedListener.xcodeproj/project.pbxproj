@@ -1,0 +1,602 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		B00000000000000000000001 /* AdvancedListenerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000001 /* AdvancedListenerApp.swift */; };
+		B00000000000000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000002 /* Models.swift */; };
+		B00000000000000000000003 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000003 /* AppSettings.swift */; };
+		B00000000000000000000004 /* ListenerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000004 /* ListenerViewModel.swift */; };
+		B00000000000000000000005 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000005 /* KeychainStore.swift */; };
+		B00000000000000000000006 /* PCMConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000006 /* PCMConverter.swift */; };
+		B00000000000000000000007 /* AudioCaptureEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000007 /* AudioCaptureEngine.swift */; };
+		B00000000000000000000008 /* OpenAIRealtimeClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000008 /* OpenAIRealtimeClient.swift */; };
+		B00000000000000000000009 /* OpenAIHTTPService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000009 /* OpenAIHTTPService.swift */; };
+		B0000000000000000000000A /* PCMPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000A /* PCMPlayer.swift */; };
+		B0000000000000000000000B /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000B /* MainView.swift */; };
+		B0000000000000000000000C /* SelectableTranscriptText.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000C /* SelectableTranscriptText.swift */; };
+		B0000000000000000000000D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000D /* SettingsView.swift */; };
+		B0000000000000000000000E /* StudyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000000E /* StudyView.swift */; };
+		B00000000000000000000016 /* ConversationLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000017 /* ConversationLogStore.swift */; };
+		B00000000000000000000017 /* ConversationLogsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000018 /* ConversationLogsView.swift */; };
+		B00000000000000000000018 /* SystemSpeechSynthesizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0000000000000000000001A /* SystemSpeechSynthesizer.swift */; };
+		B00000000000000000000015 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000016 /* AboutView.swift */; };
+		B00000000000000000000014 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000015 /* Assets.xcassets */; };
+		B0000000000000000000000F /* KeychainStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000010 /* KeychainStoreTests.swift */; };
+		B00000000000000000000010 /* PCMConverterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000011 /* PCMConverterTests.swift */; };
+		B00000000000000000000011 /* RealtimeEventTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000012 /* RealtimeEventTests.swift */; };
+		B00000000000000000000012 /* StudyPromptTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000013 /* StudyPromptTests.swift */; };
+		B00000000000000000000013 /* ServerSentEventParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000014 /* ServerSentEventParserTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		000000000000000000000030 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000002 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000010;
+			remoteInfo = AdvancedListener;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000012 /* AdvancedListener.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AdvancedListener.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000013 /* AdvancedListenerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AdvancedListenerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00000000000000000000001 /* AdvancedListenerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedListenerApp.swift; sourceTree = "<group>"; };
+		F00000000000000000000002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		F00000000000000000000003 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		F00000000000000000000004 /* ListenerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenerViewModel.swift; sourceTree = "<group>"; };
+		F00000000000000000000005 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		F00000000000000000000006 /* PCMConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PCMConverter.swift; sourceTree = "<group>"; };
+		F00000000000000000000007 /* AudioCaptureEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCaptureEngine.swift; sourceTree = "<group>"; };
+		F00000000000000000000008 /* OpenAIRealtimeClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIRealtimeClient.swift; sourceTree = "<group>"; };
+		F00000000000000000000009 /* OpenAIHTTPService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIHTTPService.swift; sourceTree = "<group>"; };
+		F0000000000000000000000A /* PCMPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PCMPlayer.swift; sourceTree = "<group>"; };
+		F0000000000000000000000B /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		F0000000000000000000000C /* SelectableTranscriptText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectableTranscriptText.swift; sourceTree = "<group>"; };
+		F0000000000000000000000D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		F0000000000000000000000E /* StudyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyView.swift; sourceTree = "<group>"; };
+		F00000000000000000000016 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		F00000000000000000000017 /* ConversationLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationLogStore.swift; sourceTree = "<group>"; };
+		F00000000000000000000018 /* ConversationLogsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationLogsView.swift; sourceTree = "<group>"; };
+		F0000000000000000000000F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F00000000000000000000015 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F00000000000000000000019 /* SmokeAudio */ = {isa = PBXFileReference; lastKnownFileType = folder; path = SmokeAudio; sourceTree = "<group>"; };
+		F0000000000000000000001A /* SystemSpeechSynthesizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemSpeechSynthesizer.swift; sourceTree = "<group>"; };
+		F00000000000000000000010 /* KeychainStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStoreTests.swift; sourceTree = "<group>"; };
+		F00000000000000000000011 /* PCMConverterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PCMConverterTests.swift; sourceTree = "<group>"; };
+		F00000000000000000000012 /* RealtimeEventTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealtimeEventTests.swift; sourceTree = "<group>"; };
+		F00000000000000000000013 /* StudyPromptTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyPromptTests.swift; sourceTree = "<group>"; };
+		F00000000000000000000014 /* ServerSentEventParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSentEventParserTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000016 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000019 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000005 /* AdvancedListener */,
+				000000000000000000000009 /* AdvancedListenerTests */,
+				000000000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000012 /* AdvancedListener.app */,
+				000000000000000000000013 /* AdvancedListenerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000005 /* AdvancedListener */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000001 /* AdvancedListenerApp.swift */,
+				F00000000000000000000002 /* Models.swift */,
+				F00000000000000000000003 /* AppSettings.swift */,
+				F00000000000000000000004 /* ListenerViewModel.swift */,
+				000000000000000000000006 /* Services */,
+				000000000000000000000007 /* Views */,
+				000000000000000000000008 /* Resources */,
+			);
+			path = AdvancedListener;
+			sourceTree = "<group>";
+		};
+		000000000000000000000006 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000005 /* KeychainStore.swift */,
+				F00000000000000000000006 /* PCMConverter.swift */,
+				F00000000000000000000007 /* AudioCaptureEngine.swift */,
+				F00000000000000000000008 /* OpenAIRealtimeClient.swift */,
+				F00000000000000000000009 /* OpenAIHTTPService.swift */,
+				F0000000000000000000000A /* PCMPlayer.swift */,
+				F0000000000000000000001A /* SystemSpeechSynthesizer.swift */,
+				F00000000000000000000017 /* ConversationLogStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		000000000000000000000007 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F0000000000000000000000B /* MainView.swift */,
+				F0000000000000000000000C /* SelectableTranscriptText.swift */,
+				F0000000000000000000000D /* SettingsView.swift */,
+				F0000000000000000000000E /* StudyView.swift */,
+				F00000000000000000000016 /* AboutView.swift */,
+				F00000000000000000000018 /* ConversationLogsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		000000000000000000000008 /* Resources */ = {
+			isa = PBXGroup;
+				children = (
+					F0000000000000000000000F /* Info.plist */,
+					F00000000000000000000015 /* Assets.xcassets */,
+					F00000000000000000000019 /* SmokeAudio */,
+				);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		000000000000000000000009 /* AdvancedListenerTests */ = {
+			isa = PBXGroup;
+			children = (
+				F00000000000000000000010 /* KeychainStoreTests.swift */,
+				F00000000000000000000011 /* PCMConverterTests.swift */,
+				F00000000000000000000012 /* RealtimeEventTests.swift */,
+				F00000000000000000000013 /* StudyPromptTests.swift */,
+				F00000000000000000000014 /* ServerSentEventParserTests.swift */,
+			);
+			path = AdvancedListenerTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000010 /* AdvancedListener */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000021 /* Build configuration list for PBXNativeTarget "AdvancedListener" */;
+			buildPhases = (
+				000000000000000000000014 /* Sources */,
+				000000000000000000000016 /* Frameworks */,
+				000000000000000000000015 /* Resources */,
+				000000000000000000000031 /* Copy Debug SmokeAudio */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AdvancedListener;
+			productName = AdvancedListener;
+			productReference = 000000000000000000000012 /* AdvancedListener.app */;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000011 /* AdvancedListenerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000022 /* Build configuration list for PBXNativeTarget "AdvancedListenerTests" */;
+			buildPhases = (
+				000000000000000000000017 /* Sources */,
+				000000000000000000000019 /* Frameworks */,
+				000000000000000000000018 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000000029 /* PBXTargetDependency */,
+			);
+			name = AdvancedListenerTests;
+			productName = AdvancedListenerTests;
+			productReference = 000000000000000000000013 /* AdvancedListenerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					000000000000000000000010 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					000000000000000000000011 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = 000000000000000000000010;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000020 /* Build configuration list for PBXProject "AdvancedListener" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000003;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 000000000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000010 /* AdvancedListener */,
+				000000000000000000000011 /* AdvancedListenerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000015 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+				files = (
+					B00000000000000000000014 /* Assets.xcassets in Resources */,
+				);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000018 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		000000000000000000000031 /* Copy Debug SmokeAudio */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"$(SRCROOT)/AdvancedListener/Resources/SmokeAudio.xcfilelist",
+			);
+			inputPaths = (
+				"$(SRCROOT)/AdvancedListener/Resources/SmokeAudio",
+			);
+			name = "Copy Debug SmokeAudio";
+			outputFileListPaths = (
+				"$(SRCROOT)/AdvancedListener/Resources/SmokeAudio-output.xcfilelist",
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/SmokeAudio",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "dest=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/SmokeAudio\"\nsrc=\"$SRCROOT/AdvancedListener/Resources/SmokeAudio\"\nif [ \"$CONFIGURATION\" = \"Debug\" ]; then\n  rm -rf \"$dest\"\n  mkdir -p \"$dest\"\n  rsync -r --inplace --delete --exclude '.DS_Store' \"$src/\" \"$dest/\"\nelse\n  rm -rf \"$dest\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000014 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B00000000000000000000001 /* AdvancedListenerApp.swift in Sources */,
+				B00000000000000000000002 /* Models.swift in Sources */,
+				B00000000000000000000003 /* AppSettings.swift in Sources */,
+				B00000000000000000000004 /* ListenerViewModel.swift in Sources */,
+				B00000000000000000000005 /* KeychainStore.swift in Sources */,
+				B00000000000000000000006 /* PCMConverter.swift in Sources */,
+				B00000000000000000000007 /* AudioCaptureEngine.swift in Sources */,
+				B00000000000000000000008 /* OpenAIRealtimeClient.swift in Sources */,
+				B00000000000000000000009 /* OpenAIHTTPService.swift in Sources */,
+				B0000000000000000000000A /* PCMPlayer.swift in Sources */,
+				B00000000000000000000018 /* SystemSpeechSynthesizer.swift in Sources */,
+				B00000000000000000000016 /* ConversationLogStore.swift in Sources */,
+				B0000000000000000000000B /* MainView.swift in Sources */,
+				B0000000000000000000000C /* SelectableTranscriptText.swift in Sources */,
+				B0000000000000000000000D /* SettingsView.swift in Sources */,
+				B0000000000000000000000E /* StudyView.swift in Sources */,
+				B00000000000000000000017 /* ConversationLogsView.swift in Sources */,
+				B00000000000000000000015 /* AboutView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000017 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B0000000000000000000000F /* KeychainStoreTests.swift in Sources */,
+				B00000000000000000000010 /* PCMConverterTests.swift in Sources */,
+				B00000000000000000000011 /* RealtimeEventTests.swift in Sources */,
+				B00000000000000000000012 /* StudyPromptTests.swift in Sources */,
+				B00000000000000000000013 /* ServerSentEventParserTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		000000000000000000000029 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000010 /* AdvancedListener */;
+			targetProxy = 000000000000000000000030 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000023 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		000000000000000000000024 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		000000000000000000000025 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AdvancedListener/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rtsoft.AdvancedListener;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		000000000000000000000026 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AdvancedListener/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rtsoft.AdvancedListener;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		000000000000000000000027 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rtsoft.AdvancedListenerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AdvancedListener.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AdvancedListener";
+			};
+			name = Debug;
+		};
+		000000000000000000000028 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.rtsoft.AdvancedListenerTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AdvancedListener.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AdvancedListener";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000020 /* Build configuration list for PBXProject "AdvancedListener" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000023 /* Debug */,
+				000000000000000000000024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000021 /* Build configuration list for PBXNativeTarget "AdvancedListener" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000025 /* Debug */,
+				000000000000000000000026 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000022 /* Build configuration list for PBXNativeTarget "AdvancedListenerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000027 /* Debug */,
+				000000000000000000000028 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000002 /* Project object */;
+}
